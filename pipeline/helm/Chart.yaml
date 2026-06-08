@@ -1,0 +1,7 @@
+apiVersion: v2
+name: novapay-app
+description: A Helm chart for NovaPay core banking application with Istio integration
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+dependencies: []

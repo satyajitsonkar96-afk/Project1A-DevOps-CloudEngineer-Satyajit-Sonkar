@@ -1,0 +1,92 @@
+{
+  "editable": true,
+  "id": 102,
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "NovaPay DORA Metrics Scorecard",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 1 },
+      "id": 2,
+      "title": "Deployment Frequency",
+      "type": "stat",
+      "options": {
+        "text": { "valueSize": 40 },
+        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false }
+      },
+      "targets": [
+        {
+          "expr": "count(novapay_deployment_success_total[24h])",
+          "legendFormat": "Deployments/Day",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 1 },
+      "id": 3,
+      "title": "Lead Time for Changes",
+      "type": "stat",
+      "options": {
+        "reduceOptions": { "calcs": ["mean"], "fields": "", "values": false }
+      },
+      "targets": [
+        {
+          "expr": "novapay_lead_time_minutes",
+          "legendFormat": "Avg Lead Time (Min)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 1 },
+      "id": 4,
+      "title": "Mean Time to Restore (MTTR)",
+      "type": "stat",
+      "options": {
+        "reduceOptions": { "calcs": ["mean"], "fields": "", "values": false }
+      },
+      "targets": [
+        {
+          "expr": "novapay_incident_restore_duration_seconds / 60",
+          "legendFormat": "MTTR (Min)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 1 },
+      "id": 5,
+      "title": "Change Failure Rate",
+      "type": "stat",
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }
+      },
+      "targets": [
+        {
+          "expr": "novapay_deployment_failures_total / novapay_deployment_attempts_total * 100",
+          "legendFormat": "Failure Rate %",
+          "refId": "A"
+        }
+      ]
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["dora", "management", "cto"],
+  "time": { "from": "now-7d", "to": "now" },
+  "timezone": "browser",
+  "title": "NovaPay - Executive Management DORA Dashboard",
+  "uid": "novapay_exec_dora",
+  "version": 1
+}

@@ -1,0 +1,76 @@
+{
+  "editable": true,
+  "id": 103,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "title": "RBI & PCI-DSS Compliance Audit Trail Log",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 1 },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "{container=\"opa-admission-controller\"} |= \"rejection\"",
+          "legendFormat": "OPA Policies Denied",
+          "refId": "A"
+        }
+      ],
+      "title": "OPA Admission Controller Policies Rejection Audit",
+      "type": "logs"
+    },
+    {
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 9 },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "{container=\"cosign-verifier\"} |= \"verification\"",
+          "legendFormat": "Cosign Signature Verifications",
+          "refId": "A"
+        }
+      ],
+      "title": "Container Image Cryptographic Signatures Audit Verification",
+      "type": "logs"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 17 },
+      "id": 4,
+      "title": "Total Exceptions / Bypasses Approved (CISO Signoff)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(novapay_compliance_gate_bypass_total)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 17 },
+      "id": 5,
+      "title": "Total Schema Migrations Completed (pgroll Status)",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(novapay_schema_migrations_total{status=\"completed\"})",
+          "refId": "A"
+        }
+      ]
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["audit", "compliance", "rbi", "pci-dss"],
+  "time": { "from": "now-30d", "to": "now" },
+  "timezone": "browser",
+  "title": "NovaPay - Regulatory Audit Compliance Dashboard",
+  "uid": "novapay_compliance_audit",
+  "version": 1
+}
